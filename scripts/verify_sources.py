@@ -7,7 +7,7 @@ This provides an automated check that the cited page is reachable and retains th
 marker text. It does not replace human verification of complex technical conclusions.
 
 Network:
-  By default probes 127.0.0.1:19001. If active, uses the proxy; otherwise falls back to
+  By default probes 127.0.0.1:19600. If active, uses the proxy; otherwise falls back to
   a direct connection without environment proxy overrides.
   Override via CLOAK_PROXY:
     CLOAK_PROXY=off / direct / no -> force direct
@@ -29,7 +29,7 @@ import time
 import urllib.error
 import urllib.request
 
-CLOAK_PROXY = "http://127.0.0.1:19001"
+CLOAK_PROXY = "http://127.0.0.1:19600"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -39,7 +39,7 @@ UA = (
 RETRY_STATUSES = {408, 425, 429, 500, 502, 503, 504}
 
 
-def _proxy_port_open(host="127.0.0.1", port=19001, timeout=1.5):
+def _proxy_port_open(host="127.0.0.1", port=19600, timeout=1.5):
     try:
         with socket.create_connection((host, port), timeout=timeout):
             return True
@@ -56,7 +56,7 @@ def opener():
         return urllib.request.build_opener(
             urllib.request.ProxyHandler({"http": override, "https": override})
         )
-    if _proxy_port_open("127.0.0.1", 19001):
+    if _proxy_port_open("127.0.0.1", 19600):
         return urllib.request.build_opener(
             urllib.request.ProxyHandler({"http": CLOAK_PROXY, "https": CLOAK_PROXY})
         )
